@@ -144,15 +144,15 @@
 # #下标超出有限范围，程序不会抛出异常，而是尽可能把符合要求的元素提取出来
 # print(a[1:100])
 #拼接列表
-a = [1,2,3]
-b = [4,5,6]
-c = a + b
-print(a)
-print(b)
-print(c)
-# a.extend(b)
+# a = [1,2,3]
+# b = [4,5,6]
+# c = a + b
 # print(a)
 # print(b)
-a += b
-print(a)
-print(b)
+# print(c)
+# # a.extend(b)
+# # print(a)
+# # print(b)
+# a += b
+# print(a)
+# print(b)
