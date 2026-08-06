@@ -4,6 +4,8 @@
 #属性:手机号、密码、验证码
 #方法:输入...,点击...
 #实例:通过类创建，类名()
+import time
+
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.wait import WebDriverWait
@@ -46,5 +48,6 @@ class Register:
         self.input_password(password)
         self.input_verifycode(verifycode)
         self.click_get_code()
+        time.sleep(2)
         self.input_phone_code(phone_code)
         self.click_reg_btn()

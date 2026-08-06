@@ -17,7 +17,7 @@ class DriverTools(object):
     @classmethod
     def get_driver(cls):
         if cls.driver is None:
-            path = r"C:\Program Files\Python311\chromedriver.exe"  # 定义驱动路径
+            path = r"D:\edg下载文件\chromedriver.exe"  # 定义驱动路径
             ser = Service(executable_path=path)  # 实例化Chrome浏览器服务驱动
             cls.driver = webdriver.Chrome(service=ser)  # 打开Chrome浏览器
             # 设置浏览器最大化

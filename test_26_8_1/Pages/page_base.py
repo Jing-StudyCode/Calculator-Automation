@@ -21,7 +21,7 @@ class BasePage(object):
         try:
             # element = WebDriverWait(self.driver, self.default_timeout).until(lambda x: x.find_element(*loc))
             # 推荐写法
-            element = WebDriverWait(self.driver, self.default_timeout).until(EC.presence_of_element_located(loc))
+            element = WebDriverWait(self.driver, self.default_timeout).until(EC.visibility_of_element_located(loc))
             return element
         except Exception as e:
             GetLog.get_log().error(f"元素定位超时，定位信息：{loc}，错误详情：{e}")
@@ -61,7 +61,8 @@ class BasePage(object):
         :param loc: 元素定位方式及属性值
         :return: 无
         """
-        self.fd_element(loc).click()
+        # self.fd_element(loc).click()
+        WebDriverWait(self.driver, self.default_timeout).until(EC.element_to_be_clickable(loc)).click()
 
     def base_switch_handle(self, loc):
         """
@@ -70,7 +71,7 @@ class BasePage(object):
         :return: 第二个窗口的页面元素
         """
         # 等待页面加载
-        WebDriverWait(self.driver, self.default_timeout).until(lambda x: len(x.window_handles) > 1)
+        WebDriverWait(self.driver, self.default_timeout).until(EC.visibility_of_element_located(loc))
         handles = self.driver.window_handles
         self.driver.switch_to.window(handles[1])
         # 切换到新窗口进行定位
